@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --ink: #202337;
+  --purple: #6546e8;
+  --muted: #676b81;
+  --line: #e2e3ef;
+  --red: #b92945;
+  font: 14px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: #f6f6fc;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, fieldset { margin: 0; }
+body { font: inherit; }
+main { max-width: 668px; margin: clamp(24px, 6vh, 64px) auto; padding: 0 20px; }
+header, .section-title, .actions, #state, aside { display: flex; align-items: center; }
+header { gap: 10px; margin: 0 2px 24px; }
+header strong { font-size: 17px; letter-spacing: -.3px; font-weight: 680; }
+header span { border-left: 1px solid #c9cbdb; line-height: 1.15; padding-left: 14px; margin-left: 5px; }
+header span, p, small, aside { color: var(--muted); }
+section, dialog {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px #34297607, 0 2px 5px #34297605;
+  padding: 28px 32px;
+  border-radius: 17px;
+}
+.section-title { justify-content: space-between; margin-bottom: 6px; }
+h1 { font-size: 23px; font-weight: 660; }
+#state {
+  border-radius: 30px;
+  background: #f3f4f8;
+  color: var(--muted);
+  padding: 4px 10px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 540;
+}
+#state::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+#state[data-tone=warn] { background: #fff4df; color: #965615; }
+#state[data-tone=success], #message[data-tone=success] { background: #eaf8f2; color: #117456; }
+fieldset { padding: 0; border: 0; min-width: 0; }
+label { display: block; font-weight: 600; margin: 20px 0 7px; }
+input, button {
+  color: var(--ink);
+  border-radius: 8px;
+  border: 1px solid #d7d9e6;
+  background: #fff;
+  font: inherit;
+  transition: background-color .12s, box-shadow .12s, border-color .12s;
+}
+input { width: 100%; padding: 10px 12px; }
+input::placeholder { color: #868ba2; }
+input:focus-visible, button:focus-visible {
+  outline: 0;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #6546e81a;
+}
+small { display: block; margin-top: 6px; font-size: 12.5px; overflow-wrap: anywhere; }
+.secret { position: relative; }
+#apiKey { padding-right: 46px; }
+#reveal {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  color: #747892;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+}
+#reveal[aria-pressed=false] .slash { visibility: hidden; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.actions { justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+button { font-weight: 550; padding: 8px 17px; cursor: pointer; }
+button:enabled:hover { background: #f7f6fd; border-color: #c9c6db; }
+button:disabled { opacity: .6; cursor: wait; }
+.primary, .danger { color: #fff; background: var(--purple); border-color: transparent; }
+.primary:enabled:hover { background: #5536d7; border-color: transparent; }
+.danger { background: var(--red); }
+.danger:enabled:hover { background: #a01632; border-color: transparent; }
+#clear { color: var(--muted); margin-right: auto; padding-inline: 0; border-color: transparent; }
+#clear:hover { color: var(--red); background: #fff; }
+#message:not(:empty) { padding: 10px 13px; background: #f4f4fb; border-radius: 7px; margin-top: 15px; font-size: 13px; }
+#message[data-tone=error]:not(:empty) { color: var(--red); background: #fff1f3; }
+aside { align-items: flex-start; gap: 10px; padding: 22px 10px; }
+aside svg { color: var(--purple); margin-top: 2px; }
+h2 { font-size: 14px; margin-bottom: 5px; color: #44495f; font-weight: 600; }
+aside p { font-size: 13px; line-height: 1.8; }
+dialog { width: min(416px, 95vw); color: inherit; }
+dialog::backdrop { background: #19163257; }
+dialog h2 { color: var(--ink); font-size: 18px; }
+@media (max-width: 510px) {
+  main { padding: 0 12px; }
+  section, dialog { padding: 20px; }
+  .actions { gap: 6px; }
+  button { padding-inline: 12px; }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型设置 · XpathCore</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="options.css">
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/48.png" alt="" width="30" height="30">
+      <strong>XpathCore</strong>
+      <span>扩展设置</span>
+    </header>
+
+    <section aria-labelledby="heading">
+      <div class="section-title">
+        <h1 id="heading">模型服务</h1>
+        <span id="state">尚未配置</span>
+      </div>
+      <p>连接兼容 Chat Completions 的服务，在网页中生成采集代码。</p>
+      <form id="settings" autocomplete="off">
+        <fieldset disabled>
+          <label for="endpoint">接口地址</label>
+          <input id="endpoint" type="url" required maxlength="2048" autocapitalize="off" spellcheck="false"
+            placeholder="服务的完整接口地址" aria-describedby="endpoint-hint">
+          <small id="endpoint-hint">填写完整接口地址，或使用以 /v1 结尾的基础地址。</small>
+
+          <label for="model">模型名称</label>
+          <input id="model" required maxlength="256" autocapitalize="off" spellcheck="false" placeholder="服务商提供的模型 ID">
+
+          <label for="apiKey">API 密钥</label>
+          <div class="secret">
+            <input id="apiKey" type="password" autocomplete="new-password" spellcheck="false"
+              maxlength="4096" placeholder="无需密钥的服务可留空" aria-describedby="key-hint">
+            <button id="reveal" type="button" title="显示密钥" aria-label="显示密钥" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                <path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/>
+                <path class="slash" d="M3 3L21 21"/>
+              </svg>
+            </button>
+          </div>
+          <small id="key-hint">密钥保存在此浏览器的本地扩展存储中。请仅连接可信服务。</small>
+
+          <div class="actions">
+            <button id="clear" type="button" hidden>清除配置</button>
+            <button id="test" type="button">测试连接</button>
+            <button id="save" type="submit" class="primary">保存设置</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside>
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+        <path d="M12 2 4 5.5V11q0 6 8 11 8-5 8-11V5.5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+      </svg>
+      <div>
+        <h2>哪些数据会发送给模型？</h2>
+        <p>测试连接会发送一条简短的测试消息。生成代码时会发送你的需求、语言、XPath、字段名和前后缀。你可以选择附上页面地址。点选、预览和导出都在本地完成。</p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">清除模型配置？</h2>
+    <p>将删除本机保存的接口地址、模型名称和密钥，并撤销对该服务的访问权限。</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>取消</button>
+      <button value="clear" class="danger">确认清除</button>
+    </form>
+  </dialog>
+</body>
+</html>

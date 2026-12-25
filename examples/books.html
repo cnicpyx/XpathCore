@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从城市走到海边 · 页间书局</title>
+  <style>
+    :root { --ink: #242820; --accent: #b53e25; --muted: #717369; --line: #dbdcd3; --paper: #faf9f5 }
+    * { box-sizing: border-box }
+    body { margin: 0; color: var(--ink); background: var(--paper);
+      font: 15px/1.6 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif }
+    header, main, footer { width: min(89%, 1390px); margin: 0 auto }
+    button, a { color: inherit; font: inherit; text-decoration: none }
+    button { background: none; padding: 0; border: none; cursor: pointer }
+    a:hover, button:hover, [aria-pressed=true] { color: var(--accent) }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    header, nav, .heading, .brand, footer { display: flex; align-items: center }
+    header, footer { border-bottom: 1px solid var(--line) }
+    .brand { font-size: 22px; font-weight: 750; letter-spacing: .08em; gap: 13px }
+    .brand::before { content: ""; width: 27px; height: 25px; margin-left: 4px; transform: skew(-18deg);
+      background: repeating-linear-gradient(to right, var(--accent) 0 5px, transparent 5px 11px) }
+    nav { gap: clamp(20px, 3vw, 48px); margin-left: 8vw }
+    nav button { font-size: 14px; padding-block: 25px; border-bottom: 2px solid transparent }
+    nav button[aria-pressed=true] { font-weight: bold; border-color: currentColor }
+    .imprint, .issue, li::before, footer { font: 12px/1.5 Consolas, "Liberation Mono", monospace; letter-spacing: .08em }
+    .imprint { margin-left: auto; color: var(--muted); letter-spacing: .18em }
+    main { display: grid; grid-template-columns: 1fr min(27%, 365px); gap: 5vw; padding: 48px 0 60px }
+    .issue { display: flex; align-items: center; gap: 12px; color: var(--accent); font-weight: bold; font-size: 13px }
+    .issue::before { content: ""; width: 31px; height: 2px; background: currentColor }
+    .heading { justify-content: space-between; align-items: baseline; margin: 10px 0 26px }
+    h1, h2 { margin: 0; font-size: clamp(28px, 2.65vw, 42px); letter-spacing: .04em; line-height: 1.4 }
+    #count { color: var(--muted); font-size: 13px }
+    ul { padding: 0; margin: 0; counter-reset: book }
+    .columns, li { display: grid; grid-template-columns: 40px 76px 1fr 18% 16% 12%; align-items: center }
+    .columns { font-size: 13px; color: var(--muted); padding-block: 11px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line) }
+    .columns :first-child { grid-column: span 3 }
+    .columns :last-child, data { text-align: right; padding-right: 8px }
+    li { list-style: none; border-bottom: 1px solid var(--line); padding: 14px 0; counter-increment: book }
+    li::before { content: counter(book, decimal-leading-zero); color: var(--muted) }
+    .title { font-size: 18px; font-weight: 650; display: inline-block; letter-spacing: .025em }
+    small { display: block; font-size: 13px; color: var(--muted); margin-top: 5px }
+    time, data { font-variant-numeric: tabular-nums }
+    #more { width: 100%; font-size: 14px; color: var(--accent); padding: 14px; margin-top: 18px; border: 1px solid var(--line) }
+    #more:hover { border-color: currentColor }
+    .cover { display: block; width: 53px; height: 74px; color: #222926; font: bold 7.4px/1.4 "Noto Sans SC", sans-serif;
+      box-shadow: inset 2px 0 1px #0002, inset 3px 0 1px #fff4, 1px 2px 3px #1b241d26; padding: 7px 0 0 6px }
+    .cover::before { content: attr(data-cover) }
+    .coast { background: linear-gradient(165deg, transparent 54%,#185c85 54% 64%, #f8eed5 64% 65%,#185c85 65%),
+      radial-gradient(circle at 65% 42%,#e45537 0 15%,transparent 16%), #f6ecd3 }
+    .tree { background: radial-gradient(ellipse at 60% 65%, #264a37 0 29%, transparent 30%),
+      radial-gradient(ellipse at 29% 88%,#517852 0 23%,transparent 24%), #cedb9e }
+    .letter { background: linear-gradient(#f5b937 27%, transparent 27%), linear-gradient(55deg, transparent 50%,#f5b937 50%),
+      repeating-linear-gradient(131deg,#282823 0 5px,#f5b937 5px 10px) }
+    .window { color: white; background: linear-gradient(150deg, transparent 57%,#fdc997 57% 75%, transparent 75%),
+      linear-gradient(90deg,#64659e 45%,#333b64 45%) }
+    .tide { color: white; background: linear-gradient(#215563 30%, transparent 46%),
+      repeating-radial-gradient(ellipse at 85% 96%,#9bcac7 0 1px, #215563 1px 5px) }
+    .roof { background: linear-gradient(#b6d9ce 35%,transparent 35%),
+      linear-gradient(32deg,#bb4e32 43%,transparent 43%),linear-gradient(-52deg,#f4c39b 40%,#b6d9ce 40%) }
+    .space { background: radial-gradient(circle at 52% 63%, #161e1d 0 28%, transparent 29%), #efede2 }
+    .rain { background: linear-gradient(#b0cee0 30%, transparent 60%),
+      repeating-linear-gradient(-60deg,#99b2d1 0 4px,#f0faff 4px 5px) }
+    .print { aspect-ratio: 1.3; position: relative; overflow: hidden; background:
+      radial-gradient(circle at 65% 36%,#cd5534 0 12%, transparent 12.3%),
+      linear-gradient(#eee4c8 52%, #518e99 52% 62%, #f6eacb 62% 63%, #518e99 63% 69%,#f6eacb 69% 70%, #518e99 70%) }
+    .print::before, .print::after { content: ""; position: absolute; inset: 0; background: #204350 }
+    .print::before { clip-path: polygon(0 42%, 10% 42%, 10% 22%, 20% 22%, 20% 37%, 24% 37%, 24% 30%, 29% 30%, 29% 51%, 37% 51%, 37% 61%, 62% 73%, 0 88%) }
+    .print::after { background: #d79f55; clip-path: polygon(0 70%, 57% 82%, 100% 61%, 100% 100%, 0 100%) }
+    aside h2 { margin-top: 24px; font-size: 19px }
+    aside p, dialog p { color: #62675b; line-height: 2; font-size: 15px; margin: 12px 0 }
+    footer { justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); padding-block: 26px }
+    dialog { padding: 36px; border: 0; width: min(420px, 92vw); background: var(--paper); color: inherit }
+    dialog::backdrop { background: #192c3059 }
+    dialog h2 { font-size: 26px; margin: 15px 0 5px }
+    dialog button { color: var(--accent); margin-top: 22px }
+    @media (max-width: 1000px) {
+      main { display: block; padding-top: 30px }
+      aside { margin-top: 40px; display: flow-root }
+      .print { float: left; width: min(36%, 200px); margin-right: 22px }
+      aside h2 { margin-top: 0 }
+      .imprint { display: none }
+    }
+    @media (max-width: 660px) {
+      header { display: block; padding-top: 20px }
+      nav { margin-left: 0; justify-content: space-between }
+      nav button { padding-block: 15px }
+      .columns, li { grid-template-columns: 66px 1fr 18% 18%; font-size: 13px }
+      .columns :first-child { grid-column: span 2 }
+      time, .columns :nth-child(3), li::before { display: none }
+      .title { font-size: 15px }
+      small, footer { font-size: 11px }
+      .columns :last-child, data { padding-right: 0 }
+      h1 { font-size: 24px }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="brand">页间书局</div>
+    <nav aria-label="按分类筛选书单">
+      <button aria-pressed="true">全部图书</button>
+      <button aria-pressed="false">城市</button>
+      <button aria-pressed="false">自然</button>
+      <button aria-pressed="false">设计</button>
+      <button aria-pressed="false">随笔</button>
+    </nav>
+    <span class="imprint">YEJIAN BOOKS</span>
+  </header>
+  <main>
+    <section>
+      <div class="issue">VOL. 07　选书计划</div>
+      <div class="heading">
+        <h1>从城市走到海边</h1>
+        <span id="count" aria-live="polite">共 8 册</span>
+      </div>
+      <div class="columns"><span>书名</span><span>作者</span><span>出版年份</span><span>定价</span></div>
+      <ul id="books">
+          <li data-category="城市">
+            <i class="cover coast" aria-hidden="true" data-cover="沿海慢车"></i>
+            <div><a class="title" href="#book-1" data-isbn="9787000039018">沿海慢车</a><small>城市 · 海风文库</small></div>
+            <span class="author">陆屿</span><time>2025</time><data value="49">¥ 49.00</data>
+            <p hidden>列车在十二个小站停靠。陆屿从北向南，写下候车室里卖水的人、退潮后的滩涂，还有一张始终没用完的月票。</p>
+          </li>
+          <li data-category="自然">
+            <i class="cover tree" aria-hidden="true" data-cover="一棵树的年历"></i>
+            <div><a class="title" href="#book-2" data-isbn="9787000039025">一棵树的年历</a><small>自然 · 草木志</small></div>
+            <span class="author">温青</span><time>2024</time><data value="68">¥ 68.00</data>
+            <p hidden>从窗前那棵榉树的第一颗芽开始，温青连续五十二周记录叶色、访客和影子的长度，看一整年如何爬上树梢。</p>
+          </li>
+          <li data-category="设计">
+            <i class="cover letter" aria-hidden="true" data-cover="街角的字"></i>
+            <div><a class="title" href="#book-3" data-isbn="9787000039032">街角的字</a><small>设计 · 城市观察</small></div>
+            <span class="author">林序</span><time>2025</time><data value="86">¥ 86.00</data>
+            <p hidden>霓虹招牌、铅字门牌、粉笔写的今日菜单。沿着七条老街，林序收集了那些常常被我们读过、又很少仔细看过的字。</p>
+          </li>
+          <li data-category="随笔">
+            <i class="cover window" aria-hidden="true" data-cover="有风的房间"></i>
+            <div><a class="title" href="#book-4" data-isbn="9787000039049">有风的房间</a><small>随笔 · 页间散文</small></div>
+            <span class="author">夏至安</span><time>2023</time><data value="42">¥ 42.00</data>
+            <p hidden>夏至安搬过九次家，记得每一间屋里风的走向。这些小文章从一扇窗、一把藤椅、一张木桌说起。</p>
+          </li>
+          <li data-category="自然">
+            <i class="cover tide" aria-hidden="true" data-cover="潮汐手册"></i>
+            <div><a class="title" href="#book-5" data-isbn="9787000039056">潮汐手册</a><small>自然 · 海风文库</small></div>
+            <span class="author">沈以川</span><time>2026</time><data value="59">¥ 59.00</data>
+            <p hidden>从一条水线认识海岸，学会读潮汐表，再去岩池里寻找寄居蟹。书后的观察页留给下一次赶海。</p>
+          </li>
+          <li data-category="城市">
+            <i class="cover roof" aria-hidden="true" data-cover="屋顶上的花园"></i>
+            <div><a class="title" href="#book-6" data-isbn="9787000039063">屋顶上的花园</a><small>城市 · 城市观察</small></div>
+            <span class="author">陶禾</span><time>2024</time><data value="63">¥ 63.00</data>
+            <p hidden>老城区的天台上，水箱和晾衣架之间藏着一座座小花园。陶禾跟着园丁们过了一个漫长的夏天。</p>
+          </li>
+          <li data-category="设计">
+            <i class="cover space" aria-hidden="true" data-cover="留白的尺度"></i>
+            <div><a class="title" href="#book-7" data-isbn="9787000039070">留白的尺度</a><small>设计 · 造物集</small></div>
+            <span class="author">唐可</span><time>2025</time><data value="76">¥ 76.00</data>
+            <p hidden>从书页边缘到展厅入口，十二个案例记录了设计师怎样为读者的手指、视线和脚步留出空间。</p>
+          </li>
+          <li data-category="随笔">
+            <i class="cover rain" aria-hidden="true" data-cover="雨后散步"></i>
+            <div><a class="title" href="#book-8" data-isbn="9787000039087">雨后散步</a><small>随笔 · 页间散文</small></div>
+            <span class="author">沈芮</span><time>2022</time><data value="39">¥ 39.00</data>
+            <p hidden>雨停之后，沿着一条熟悉的路慢慢走。倒影、气味和偶然遇见的人，构成这本短小的散步笔记。</p>
+          </li>
+      </ul>
+      <template id="extra">
+          <li data-category="自然">
+            <i class="cover tree" aria-hidden="true" data-cover="候鸟来信"></i>
+            <div><a class="title" href="#book-9" data-isbn="9787000039094">候鸟来信</a><small>自然 · 草木志</small></div>
+            <span class="author">方岚</span><time>2026</time><data value="55">¥ 55.00</data>
+            <p hidden>从第一群雁落在河口开始，一位观鸟人给远方朋友寄出了二十四封信。</p>
+          </li>
+          <li data-category="城市">
+            <i class="cover roof" aria-hidden="true" data-cover="桥下的集市"></i>
+            <div><a class="title" href="#book-10" data-isbn="9787000039100">桥下的集市</a><small>城市 · 城市观察</small></div>
+            <span class="author">梁川</span><time>2023</time><data value="48">¥ 48.00</data>
+            <p hidden>清晨五点，第一辆货车开到桥下。一座集市的一天，也是一座城市的缩影。</p>
+          </li>
+          <li data-category="设计">
+            <i class="cover space" aria-hidden="true" data-cover="一本书的形状"></i>
+            <div><a class="title" href="#book-11" data-isbn="9787000039117">一本书的形状</a><small>设计 · 造物集</small></div>
+            <span class="author">郑一</span><time>2024</time><data value="78">¥ 78.00</data>
+            <p hidden>纸的厚薄、书脊的弧度、翻页的声音。设计师带我们从纸厂走进印刷车间，跟随一本书的诞生。</p>
+          </li>
+          <li data-category="随笔">
+            <i class="cover coast" aria-hidden="true" data-cover="岛上的星期天"></i>
+            <div><a class="title" href="#book-12" data-isbn="9787000039124">岛上的星期天</a><small>随笔 · 海风文库</small></div>
+            <span class="author">许遥</span><time>2025</time><data value="45">¥ 45.00</data>
+            <p hidden>每个星期天，许遥都搭第一班渡轮上岛。从冬天到夏天，小岛在文字里慢慢变得熟悉。</p>
+          </li>
+      </template>
+      <button id="more">加载余下 4 册</button>
+    </section>
+    <aside>
+      <div class="print" aria-hidden="true"></div>
+      <h2>本期导读</h2>
+      <p>穿过街角的旧招牌，搭一趟慢车去看海。这一期，我们从城市出发，沿途看树、看房子，也留意脚下的一小片潮水。</p>
+    </aside>
+  </main>
+  <footer>
+    <span>离线示例书单，书目与编号均为虚构</span>
+    <a href="#top">返回页首 ↑</a>
+  </footer>
+  <dialog aria-labelledby="book-title">
+    <div class="issue"></div>
+    <h2 id="book-title"></h2>
+    <small></small>
+    <p></p>
+    <small id="isbn"></small>
+    <form method="dialog"><button>返回书单</button></form>
+  </dialog>
+  <script>
+    const books = document.querySelector('#books')
+    const more = document.querySelector('#more')
+    const filters = document.querySelectorAll('nav button')
+    const initial = books.childElementCount
+    const items = [...books.children, ...document.querySelector('#extra').content.children]
+    let expanded = false
+    function display(filter) {
+      for (const button of filters) button.setAttribute('aria-pressed', button === filter)
+      const all = filter === filters[0]
+      const visible = all
+        ? items.slice(0, expanded ? items.length : initial)
+        : items.filter(li => li.dataset.category === filter.textContent)
+      books.replaceChildren(...visible)
+      more.hidden = !all || expanded
+      document.querySelector('#count').textContent = '共 ' + visible.length + ' 册'
+    }
+    for (const filter of filters) filter.onclick = () => display(filter)
+    more.onclick = () => {
+      expanded = true
+      display(filters[0])
+    }
+
+    const dialog = document.querySelector('dialog')
+    function openBook() {
+      const item = items.find(li => li.querySelector('.title').hash === location.hash)
+      if (!item) return dialog.close()
+      const link = item.querySelector('.title')
+      dialog.querySelector('.issue').textContent = item.querySelector('small').textContent
+      dialog.querySelector('h2').textContent = link.textContent
+      dialog.querySelector('small').textContent = ['.author', 'time', 'data']
+        .map(field => item.querySelector(field).textContent).join('　·　')
+      dialog.querySelector('p').textContent = item.querySelector('p').textContent
+      dialog.querySelector('#isbn').textContent = 'ISBN ' + link.dataset.isbn
+      if (!dialog.open) dialog.showModal()
+    }
+    dialog.onclose = () => {
+      if (location.hash.startsWith('#book-')) history.replaceState(null, '', location.href.split('#')[0])
+    }
+    window.addEventListener('hashchange', openBook)
+    openBook()
+  </script>
+</body>
+</html>

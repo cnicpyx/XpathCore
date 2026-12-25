@@ -1,0 +1,19 @@
+{
+  "name": "xpathcore",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "XpathCore · 点选网页元素，预览和导出结构化数据",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright": "^1.66.1"
+  }
+}
